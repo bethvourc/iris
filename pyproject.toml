@@ -23,7 +23,7 @@ classifiers = [
 ]
 dependencies = [
   "google-cloud-vision>=3.16.0",
-  "openai>=3.41.0",
+  "openai>=3.60.0",
   "pynput>=1.8.1",
   "python-dotenv>=1.2.4",
   "sounddevice>=0.5.6",
@@ -42,7 +42,7 @@ Issues = "https://github.com/bethvourc/iris/issues"
 # no idle audio leaves the machine. Install with `pip install iris-agent[wakeword]`.
 wakeword = [
   "openwakeword>=0.6.0",
-  "onnxruntime>=1.31.1",
+  "onnxruntime>=1.32.0",
   "numpy>=1.24",
 ]
 
@@ -50,7 +50,7 @@ wakeword = [
 iris = "iris.cli:main"
 
 [dependency-groups]
-dev = ["anyio>=4.15.1", "pytest>=9.2.0", "ruff>=0.17.3"]
+dev = ["anyio>=4.16.0", "pytest>=9.2.0", "ruff>=0.17.6"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
