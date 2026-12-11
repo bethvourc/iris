@@ -225,7 +225,7 @@ class IrisConfig:
 
 def _bool_env(name: str, default: bool) -> bool:
     value = os.getenv(name)
-    if value is None:
+    if value is None or not value.strip():
         return default
     return value.strip().lower() in {"1", "true", "yes", "y", "on"}
 
