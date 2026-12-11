@@ -29,6 +29,8 @@ def _parse_env_file(path: Path) -> dict[str, str]:
             continue
         key, value = line.split("=", 1)
         key = key.strip()
+        if key.startswith(("export ", "export\t")):
+            key = key[len("export") :].strip()
         value = value.strip()
         if value and value[0] in {"'", '"'}:
             try:
