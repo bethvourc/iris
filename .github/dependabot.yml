@@ -1,9 +1,12 @@
 version: 2
+# Only suggest releases at least two weeks old.
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 14
     groups:
       actions:
         patterns: ["*"]
@@ -12,6 +15,8 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 14
     groups:
       python:
         patterns: ["*"]
