@@ -2,9 +2,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 import json
+import logging
 import os
 from pathlib import Path
 from typing import Any
+
+_LOG = logging.getLogger("iris.recipes")
 
 
 @dataclass(frozen=True)
@@ -115,7 +118,8 @@ def load_recipe_directory(directory: Path) -> list[ActionRecipe]:
 def load_recipe_file(path: Path) -> list[ActionRecipe]:
     try:
         data = json.loads(path.read_text())
-    except Exception:
+    except Exception as exc:
+        _LOG.warning("Skipping unreadable recipe file %s: %s", path, exc)
         return []
     raw_recipes = data.get("recipes") if isinstance(data, dict) else data
     if not isinstance(raw_recipes, list):
