@@ -3,13 +3,10 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 import json
-import logging
 import os
 from pathlib import Path
 import sqlite3
 from typing import Any, Iterable
-
-_LOG = logging.getLogger("iris.connectors")
 
 
 @dataclass(frozen=True)
@@ -172,11 +169,7 @@ def connector_categories(
 
 
 def _load_manifest_file(path: Path) -> list[ConnectorDescriptor]:
-    try:
-        raw = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError) as exc:
-        _LOG.warning("Skipping unreadable connector manifest %s: %s", path, exc)
-        return []
+    raw = json.loads(path.read_text(encoding="utf-8"))
     if isinstance(raw, dict):
         items = raw.get("connectors", [raw])
     elif isinstance(raw, list):

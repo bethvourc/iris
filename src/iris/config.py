@@ -29,8 +29,6 @@ def _parse_env_file(path: Path) -> dict[str, str]:
             continue
         key, value = line.split("=", 1)
         key = key.strip()
-        if key.startswith(("export ", "export\t")):
-            key = key[len("export") :].strip()
         value = value.strip()
         if value and value[0] in {"'", '"'}:
             try:
@@ -227,7 +225,7 @@ class IrisConfig:
 
 def _bool_env(name: str, default: bool) -> bool:
     value = os.getenv(name)
-    if value is None or not value.strip():
+    if value is None:
         return default
     return value.strip().lower() in {"1", "true", "yes", "y", "on"}
 
